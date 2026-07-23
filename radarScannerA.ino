@@ -8,6 +8,9 @@ int trigPin = 10;
 int echoPin = 11;
 float dist;
 
+//buzzer
+int buzzPin = 12;
+
 void setup() {
   // put your setup code here, to run once:
   Serial.begin(9600);
@@ -18,6 +21,9 @@ void setup() {
   //Dist Sensor
   pinMode(trigPin, OUTPUT);
   pinMode(echoPin, INPUT);
+
+  //buzzer
+  pinMode(buzzPin, OUTPUT);
 }
 
 void loop() {
@@ -25,12 +31,14 @@ void loop() {
   for(int i = 0; i < 180; i++){
     myServo.write(i);
     dist = distance();
+    buzzer(dist);
     printSerial(i, dist);
     delay(30);
   }
   for(int i = 180; i > 0; i--){
     myServo.write(i);
     dist = distance();
+    buzzer(dist);
     printSerial(i, dist);
     delay(30);
   } 
@@ -51,4 +59,15 @@ void printSerial(int angle, float distant){
   Serial.print(angle);
   Serial.print(", ");
   Serial.println(distant);
+}
+
+void buzzer(float dist){
+  if(dist <= 15){
+    digitalWrite(buzzPin, HIGH);
+    delay(50);
+    digitalWrite(buzzPin, LOW);
+    delay(50);
+  }else{
+    digitalWrite(buzzPin, LOW);
+  }
 }
